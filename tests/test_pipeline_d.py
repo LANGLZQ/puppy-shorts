@@ -1,4 +1,5 @@
 """v1.2 流水线：素材库扫描/匹配/批量队列/真合成。"""
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -57,6 +58,7 @@ class TestPipeline(unittest.TestCase):
             # 持久化
             self.assertEqual(len(pipeline.BatchQueue(Path(td) / "q.json").list()), 2)
 
+    @unittest.skipUnless(shutil.which("ffmpeg"), "无 ffmpeg")
     def test_pipeline_real_render_and_cli(self):
         with tempfile.TemporaryDirectory() as td:
             lib = self._library(td)
